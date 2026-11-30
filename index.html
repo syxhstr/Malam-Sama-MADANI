@@ -1330,7 +1330,7 @@
     <div class="loading-box">
       <div class="loading-kicker">MALAM SAMA</div>
       <div class="loading-title">MADANI</div>
-      <div class="loading-ver-tag">v2.1.0</div>
+      <div class="loading-ver-tag">v2.2.0</div>
 
       <div class="loading-bar-bg">
         <div class="loading-bar-fill" id="loading-bar-fill"></div>
@@ -1448,7 +1448,7 @@
 
         <div id="btn-version-pill" class="piggy-token-pill" title="Log Kemas Kini">
           <span>🎄</span>
-          <span>v2.1.0</span>
+          <span>v2.2.0</span>
           <span style="color:#f0abfc;font-size:1.25rem;">+</span>
         </div>
       </div>
@@ -1586,7 +1586,7 @@
 
         <p class="preview-chapter-desc" id="preview-chapter-desc"></p>
 
-        <a ="#" id="preview-play-btn" class="preview-play-cta">MAIN BAB 1 &raquo;</a>
+        <a href="#" id="preview-play-btn" class="preview-play-cta">MAIN BAB 1 &raquo;</a>
       </div>
     </div>
   </div>
@@ -1758,7 +1758,30 @@
           sensLabel: 'Sensitiviti Kamera',
           updates: [
             {
+              id: 'v220',
+              bannerTitle: 'Malang Krismas MADANI!',
+              version: 'v2.2.0',
+              theme: 'theme-crimson',
+              mainSectionTitle: 'Event Khas Krismas — Malang Krismas MADANI',
+              bullets: [
+                'Event khas Krismas Malam Sama MADANI kini telah ditambah ke dalam lobi sebagai kandungan terhad bermula 1 Disember 2026.',
+                'Loceng Krismas berbunyi di tengah malam, tetapi yang datang bukan pembawa hadiah. Nightmare Santa Anwar sedang meronda bersama guni hitamnya.',
+                'Pemain boleh membuka kad event pada penjuru kiri bawah lobi untuk melihat tarikh event, status pembukaan, kira detik dan pratonton kandungan event.',
+                'Event menggunakan sistem kira detik masa nyata dan akan bertukar kepada status EVENT DIBUKA apabila waktu pelancaran tiba.',
+                'Bersiap sedia... jangan sampai nama awak masuk senarai Nightmare Santa Anwar.'
+              ],
+              subSectionTitle: 'Event & Boss',
+              characterCards: [
+                {
+                  name: 'Nightmare Santa Anwar',
+                  img: 'nightmaresantaanwar.png',
+                  accordions: []
+                }
+              ]
+            },
+            {
               id: 'v210',
+              bannerTitle: 'Bab 3 Dibuka!',
               bannerTitle: 'Bab 3 Dibuka!',
               version: 'v2.1.0',
               theme: 'theme-crimson',
@@ -1959,7 +1982,30 @@
           sensLabel: 'Camera Sensitivity',
           updates: [
             {
+              id: 'v220',
+              bannerTitle: 'Malang Krismas MADANI!',
+              version: 'v2.2.0',
+              theme: 'theme-crimson',
+              mainSectionTitle: 'Christmas Event — Malang Krismas MADANI',
+              bullets: [
+                'A special Christmas event has been added to the Malam Sama MADANI lobby as limited-time content starting 1 December 2026.',
+                'Christmas bells ring at midnight, but whoever is coming is not bringing gifts. Nightmare Santa Anwar is on patrol with his black sack.',
+                'Players can open the event card in the bottom-left corner of the lobby to view the event date, unlock status, countdown and event preview.',
+                'The event now uses a real-time countdown system and will switch to EVENT OPEN when the scheduled launch time is reached.',
+                'Get ready... and do not end up on Nightmare Santa Anwar’s list.'
+              ],
+              subSectionTitle: 'Event & Boss',
+              characterCards: [
+                {
+                  name: 'Nightmare Santa Anwar',
+                  img: 'nightmaresantaanwar.png',
+                  accordions: []
+                }
+              ]
+            },
+            {
               id: 'v210',
+              bannerTitle: 'Chapter 3 Is Open!',
               bannerTitle: 'Chapter 3 Is Open!',
               version: 'v2.1.0',
               theme: 'theme-crimson',
@@ -2255,7 +2301,7 @@
 
       /* ================= EVENT: MALANG KRISMAS MADANI ================= */
       const EVENT_UNLOCK_AT = Date.parse('2026-12-01T00:00:00+08:00');
-      const EVENT_URL = ''; 'https://syxhstr.github.io/xmasevent2026/'
+      const EVENT_URL = ''; // Letak link game event di sini bila dah siap
 
       function formatCountdown(ms) {
         const total = Math.ceil(ms / 1000);
