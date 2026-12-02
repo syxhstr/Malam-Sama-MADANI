@@ -1085,6 +1085,30 @@
       margin-bottom: 10px;
     }
 
+    .tds-essay {
+      margin: 0 0 12px;
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: #e5e7eb;
+    }
+    .tds-playnow-btn {
+      display: block;
+      margin: 18px auto 6px;
+      padding: 12px 34px;
+      font-family: 'Fredoka', 'Trebuchet MS', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.06em;
+      color: #3b2a00;
+      background: linear-gradient(180deg, #fde68a 0%, #f59e0b 100%);
+      border: 2.5px solid #fff3b0;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.55), 0 4px 0 #b45309;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .tds-playnow-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .tds-playnow-btn:active { transform: translateY(2px); }
     .tds-bullet-list {
       list-style: none;
       display: flex;
@@ -1736,6 +1760,7 @@
           bgmLabel: 'MUZIK',
           comingSoon: 'COMING SOON',
           newTag: 'BARU',
+          playNowBtn: 'MAIN SEKARANG »',
           btnBack: 'KEMBALI',
           allUpdatesTitle: 'Semua Kemas Kini',
           chapterSelectTitle: 'Pilih Bab Permainan',
@@ -1761,7 +1786,7 @@
           ch4Boss: 'BOS: ANTHONY LOKE',
           ch4Title: 'RAHSIA ANTHONY LOKE',
           ch4Playable: 'BOLEH MAIN',
-          ch4Desc: 'Lari sehingga ke Stesen Putrajaya, tetapi tren terakhir tiba-tiba rosak di platform! Anthony Loke, penjaga stesen yang tidak membenarkan sesiapa pergi, mula memburu anda. Cari Kad Staf, Kunci Stor, bahan api dan fius untuk membaiki tren, dan temui Rafizi di sebalik pintu Bilik Kawalan. Berikan mikrofon kepadanya dan dia akan menjerit untuk melumpuhkan Anthony.',
+          ch4Desc: 'Anda berlari tanpa henti sehingga tiba di Stesen Putrajaya yang sunyi pada waktu tengah malam. Tetapi anda tidak keseorangan di sini. Ada seseorang yang menjaga stesen ini, dan dia tidak suka tetamu. Siapakah dia sebenarnya, dan apakah rahsia yang disembunyikannya?',
           ch4PlayBtn: 'MAIN BAB 4 »',
           dayUnit: 'HARI',
           eventOpen: 'EVENT DIBUKA',
@@ -1788,38 +1813,23 @@
               bannerTitle: 'Bab 4 Dibuka!',
               version: 'v2.3.0',
               theme: 'theme-cyan-blue',
-              mainSectionTitle: 'Pelancaran Bab 4 — Rahsia Anthony Loke',
-              bullets: [
-                '[BARU] Bab 4: Rahsia Anthony Loke kini boleh dimainkan terus dari lobi (MAIN -> Bab 4). Petak Bab 4 diberi tag BARU berwarna emas.',
-                '[BARU] Lokasi baharu: Stesen Putrajaya. Dewan utama, pintu pagar tiket, kafe, tandas, dua laluan eskalator, platform dengan tren, terowong landasan, koridor servis, Bilik Kawalan dan Stor Penyelenggaraan. Semuanya dibina dengan laluan pusingan supaya tiada jalan mati.',
-                '[BARU] Sinematik pembukaan: tren terakhir masuk ke Platform 1, enjin meletup dengan percikan api, lampu berkelip, dan Anthony Loke muncul di hujung platform. Boleh dilangkau.',
-                '[BARU] Sistem objektif 5 peringkat: (1) Kad Staf untuk buka Bilik Kawalan, (2) Kunci Stor untuk ambil Mikrofon, (3) Tin Bahan Api untuk hidupkan Generator, (4) pasang 3 Fius pada kabinet tren, (5) panaskan enjin dan naik tren.',
-                '[BARU] Helper item: Mikrofon. Berikan kepada Rafizi dan dia menjerit untuk melumpuhkan Anthony selama 45 saat. Selepas 70 saat, Rafizi boleh menjerit lagi jika anda datang meminta.',
-                '[BARU] Generator di dalam Stor hanya berfungsi dengan bahan api dan kabinet fius memerlukan kuasa generator. Namun bunyi enjin generator akan memanggil Anthony ke lokasi anda, jadi rancang laluan lari dahulu.',
-                '[BARU] Peringkat akhir: apabila enjin dihidupkan, anda perlu bertahan 60 saat sementara Anthony mengamuk (lebih laju, penglihatan lebih jauh dan lebih lambat hilang jejak), kemudian lari ke pintu tren di hujung timur platform. Sinematik tamat akan dimainkan.',
-                '[AI] Anthony menggunakan pencarian laluan A* atas grid, rondaan antara titik, pendengaran jarak dekat, kon penglihatan, tempoh bertenang selepas spawn dan selepas stun. Menyorok di sebalik dinding akan menghilangkan jejak anda.',
-                '[AUDIO] Muzik kejaran Anthony (anthony.mp3) kuat atau perlahan mengikut jarak. Kelajuan main balik tidak diubah. Ditambah SFX prosedural: loceng stesen, percikan api, dentuman tren, jeritan mikrofon, enjin tren dan generator.',
-                '[ANIMASI] Tren masuk dan keluar melalui terowong, pintu meluncur ke atas, fius meluncur masuk ke dalam soket kabinet, Anthony rebah apabila di-stun, dan Rafizi bergegar semasa menjerit.',
-                '[PERLANGGARAN] Semua perabot, tiang, bangku, kabinet dan generator kini menghalang pemain, dan tiada lagi objek yang boleh ditembusi. Penanda eskalator ditukar kepada pemegang tangan supaya laluan kekal terbuka.',
-                '[KAWALAN] Sokongan penuh PC (WASD, tetikus, E / Klik, G) dan telefon (kayu bedik, seret kamera, butang AKSI dan LETAK). Hanya 1 item boleh dipegang pada satu masa seperti Bab 3.',
-                '[LOBI] Versi lobi dinaikkan kepada v2.3.0. Dwibahasa (BM / BI) untuk semua teks permainan dan lobi.',
-                '[CATATAN PEMBANGUN] Lokasi Kad Staf, Kunci Stor, Bahan Api dan Fius dirawakkan setiap pusingan. Masa permainan 10 minit. Jika terasa terlalu susah atau terlalu mudah, beritahu kami supaya dapat diseimbangkan dalam patch seterusnya.'
+              mainSectionTitle: 'CHAPTER 4 RELEASE',
+              essay: [
+                'Akhirnya Bab 4 dah siap. Lepas Bab 3, mesti ramai tertanya-tanya ke mana lagi nak lari, dan jawapannya ialah Stesen Putrajaya.',
+                'Bab ni ada map yang baru sepenuhnya, dengan cutscene pembukaan dan penamat sendiri. Ada seorang boss yang korang dah kenal nama dia, dan seorang lagi watak yang korang akan jumpa sendiri nanti. Kami sengaja tak nak cerita lebih, jadi masuk dan tengok sendiri.',
+                'Kami dah test sebaik mungkin tapi mesti ada benda yang terlepas pandang. Kalau jumpa bug atau rasa ada bahagian yang tak adil, bagitahu kami ya. Selamat bermain!'
               ],
-              subSectionTitle: 'Bab & Karakter',
+              bullets: [
+                'Lagu lobi ditukar.'
+              ],
+              playNow: true,
+              subSectionTitle: 'Boss Baharu',
               characterCards: [
                 {
                   name: 'Anthony Loke',
                   img: 'anthony.png',
                   accordions: [
-                    { label: 'Bab 4: Rahsia Anthony Loke', text: 'Penjaga Stesen Putrajaya. Muncul 30 saat selepas permainan bermula. Boleh dilumpuhkan oleh jeritan Rafizi.' },
-                    { label: 'Tingkah Laku', text: 'Meronda, mendengar langkah kaki dekat, mengejar apabila nampak anda, dan mengamuk semasa enjin tren memanaskan.' }
-                  ]
-                },
-                {
-                  name: 'Rafizi',
-                  img: 'rafizi.png',
-                  accordions: [
-                    { label: 'Bilik Kawalan', text: 'Ditemui selepas membuka pintu dengan Kad Staf. Beri Mikrofon kepadanya untuk melumpuhkan Anthony.' }
+                    { label: 'Bab 4: Rahsia Anthony Loke', text: 'Penjaga Stesen Putrajaya.' }
                   ]
                 }
               ]
@@ -2003,6 +2013,7 @@
           bgmLabel: 'MUSIC',
           comingSoon: 'COMING SOON',
           newTag: 'NEW',
+          playNowBtn: 'PLAY NOW »',
           btnBack: 'BACK',
           allUpdatesTitle: 'All Updates',
           chapterSelectTitle: 'Select Chapter',
@@ -2028,7 +2039,7 @@
           ch4Boss: 'BOSS: ANTHONY LOKE',
           ch4Title: 'RAHSIA ANTHONY LOKE',
           ch4Playable: 'PLAYABLE',
-          ch4Desc: 'Run all the way to Putrajaya Station, only for the last train to break down on the platform! Anthony Loke, the station keeper who lets nobody leave, begins to hunt you. Find the Staff Card, Store Key, fuel and fuses to repair the train, and meet Rafizi behind the Control Room door. Give him the microphone and he will scream to stun Anthony.',
+          ch4Desc: 'You ran without stopping until you reached the silent Putrajaya Station at midnight. But you are not alone here. Someone keeps watch over this station, and he does not like guests. Who is he really, and what secret is he hiding?',
           ch4PlayBtn: 'PLAY CHAPTER 4 »',
           dayUnit: 'DAYS',
           eventOpen: 'EVENT OPEN',
@@ -2055,38 +2066,23 @@
               bannerTitle: 'Chapter 4 Is Open!',
               version: 'v2.3.0',
               theme: 'theme-cyan-blue',
-              mainSectionTitle: 'Chapter 4 Launch — Rahsia Anthony Loke',
-              bullets: [
-                '[NEW] Chapter 4: Rahsia Anthony Loke is now playable straight from the lobby (PLAY -> Chapter 4). The Chapter 4 tile carries a small golden NEW tag.',
-                '[NEW] Brand-new location: Putrajaya Station. Main hall, ticket gates, cafe, restrooms, two escalator passages, a platform with a train, track tunnels, a service corridor, the Control Room and a Maintenance Store. Everything is built with loops so there are no dead ends.',
-                '[NEW] Opening cutscene: the last train pulls into Platform 1, its engine bursts into sparks, the lights flicker, and Anthony Loke appears at the far end of the platform. Skippable.',
-                '[NEW] 5-stage objective system: (1) Staff Card to open the Control Room, (2) Store Key to get the Microphone, (3) Fuel Can to start the Generator, (4) install 3 Fuses in the train cabinet, (5) warm up the engine and board the train.',
-                '[NEW] Helper item: the Microphone. Give it to Rafizi and he screams to stun Anthony for 45 seconds. After 70 seconds Rafizi can scream again if you come and ask.',
-                '[NEW] The Generator in the Store only runs with fuel, and the fuse cabinet needs generator power. But the generator noise lures Anthony to your location, so plan your escape route first.',
-                '[NEW] Final stage: once the engine is started you must survive 60 seconds while Anthony is enraged (faster, sees farther, loses track slower), then run to the train door at the east end of the platform. The ending cutscene then plays.',
-                '[AI] Anthony uses A* pathfinding on a grid, point-to-point patrols, close-range hearing, a vision cone, and grace periods after spawning and after being stunned. Breaking line of sight behind walls makes him lose you.',
-                '[AUDIO] Anthony chase music (anthony.mp3) scales its volume with distance. Playback speed is no longer altered. Added procedural SFX: station chime, sparks, train impact, microphone screech, train engine and generator.',
-                '[ANIMATION] Trains enter and leave through tunnels, doors slide upward, fuses slide into the cabinet sockets, Anthony collapses when stunned, and Rafizi shakes while screaming.',
-                '[COLLISION] All furniture, pillars, benches, cabinets and the generator now block the player, and no object can be walked through. The escalator markers were replaced with handrails so the passages stay open.',
-                '[CONTROLS] Full PC support (WASD, mouse, E / Click, G) and mobile support (joystick, drag to look, ACTION and DROP buttons). Only 1 item can be held at a time, like Chapter 3.',
-                '[LOBBY] Lobby version bumped to v2.3.0. Bilingual (BM / EN) for all in-game text and the lobby.',
-                '[DEV NOTE] Staff Card, Store Key, Fuel Can and Fuse locations are randomised every run. The match timer is 10 minutes. If it feels too hard or too easy, let us know so it can be balanced in the next patch.'
+              mainSectionTitle: 'CHAPTER 4 RELEASE',
+              essay: [
+                'Chapter 4 is finally done. After Chapter 3, a lot of you are probably wondering where else there is to run, and the answer is Putrajaya Station.',
+                'This chapter has a completely new map, with its own opening and ending cutscenes. There is a boss whose name you already know, and another character you will have to meet for yourself. We are keeping the rest quiet on purpose, so go in and see it yourself.',
+                'We tested it as much as we could, but something is bound to slip through. If you find a bug or feel a part is unfair, let us know. Have fun!'
               ],
-              subSectionTitle: 'Chapters & Characters',
+              bullets: [
+                'Lobby music has been changed.'
+              ],
+              playNow: true,
+              subSectionTitle: 'New Boss',
               characterCards: [
                 {
                   name: 'Anthony Loke',
                   img: 'anthony.png',
                   accordions: [
-                    { label: 'Chapter 4: Rahsia Anthony Loke', text: 'Keeper of Putrajaya Station. Appears 30 seconds after the game starts. Can be stunned by Rafizi\'s scream.' },
-                    { label: 'Behaviour', text: 'Patrols, hears close footsteps, chases on sight, and goes enraged while the train engine warms up.' }
-                  ]
-                },
-                {
-                  name: 'Rafizi',
-                  img: 'rafizi.png',
-                  accordions: [
-                    { label: 'Control Room', text: 'Found after opening the door with the Staff Card. Give him the Microphone to stun Anthony.' }
+                    { label: 'Chapter 4: Rahsia Anthony Loke', text: 'Keeper of Putrajaya Station.' }
                   ]
                 }
               ]
@@ -2263,7 +2259,7 @@
       let currentLang = safeGetStorage('msm_lang') || 'bm';
       if (currentLang !== 'bm' && currentLang !== 'en') currentLang = 'bm';
 
-      let selectedUpdateId = 'v210';
+      let selectedUpdateId = null;
       let activePreviewChapterKey = null;
 
       let cameraSensitivity = parseFloat(safeGetStorage('msm_sens'));
@@ -2494,8 +2490,18 @@
         }
         if (target.closest('#btn-nav-updates') || target.closest('#btn-version-pill')) {
           playUiClick(540);
+          selectedUpdateId = null;
           renderTdsUpdates();
+          const scrollBox = document.getElementById('tds-content-scroll');
+          if (scrollBox) scrollBox.scrollTop = 0;
+          const verList = document.getElementById('tds-version-list');
+          if (verList) verList.scrollTop = 0;
           showLobbyView('updates');
+          return;
+        }
+        if (target.closest('[data-playnow]')) {
+          playUiClick(600);
+          showLobbyView('chapters');
           return;
         }
         if (target.closest('#btn-nav-settings')) {
@@ -2625,9 +2631,17 @@
         h1.textContent = activeEntry.mainSectionTitle + ' (' + activeEntry.version + ')';
         sec1.appendChild(h1);
 
+        if (activeEntry.essay) {
+          for (const para of activeEntry.essay) {
+            const pEl = document.createElement('p');
+            pEl.className = 'tds-essay';
+            pEl.textContent = para;
+            sec1.appendChild(pEl);
+          }
+        }
         const ul = document.createElement('ul');
         ul.className = 'tds-bullet-list';
-        for (const b of activeEntry.bullets) {
+        for (const b of (activeEntry.bullets || [])) {
           const li = document.createElement('li');
           li.textContent = b;
           ul.appendChild(li);
@@ -2687,6 +2701,15 @@
           }
 
           contentEl.appendChild(sec2);
+        }
+
+        if (activeEntry.playNow) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tds-playnow-btn';
+          btn.setAttribute('data-playnow', '1');
+          btn.textContent = I18N[currentLang].playNowBtn || 'PLAY NOW';
+          contentEl.appendChild(btn);
         }
       }
 
